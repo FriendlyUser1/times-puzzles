@@ -67,7 +67,7 @@ const html = (await fetchPuzzles(PUZZLE_URL)).data;
 let match = [
 	...html.matchAll(
 		new RegExp(
-			/"headline":"(.+?)".+?(https:\/\/extras\.thetimes\.com\/web\/public\/pdfs\/[a-z0-9]+?\.pdf)/,
+			/"headline":"(.+?)".+?(https:\/\/extras\.thetimes\.co\.uk\/web(\/public)?\/pdfs\/[a-z0-9]+?\.pdf)/,
 			"gs",
 		),
 	),
@@ -77,7 +77,7 @@ if (match.length == 0)
 	match = [
 		...html.matchAll(
 			new RegExp(
-				/"headline":"(.+?)".+?(https:\/\/extras\.thetimes\.co\.uk\/web\/public\/pdfs\/[a-z0-9]+?\.pdf)/,
+				/"headline":"(.+?)".+?(https:\/\/extras\.thetimes\.com\/web(\/public)?\/pdfs\/[a-z0-9]+?\.pdf)/,
 				"gs",
 			),
 		),
@@ -86,8 +86,8 @@ if (match.length == 0)
 if (match.length > 0) {
 	try {
 		for (const element of match) {
-			const link = element[2];
-			let htmlDate = element[1];
+			const link = element[2].trim().replace('"', "");
+			let htmlDate = element[1].trim().replace('"', "");
 			const currentYear = new Date(Date.now()).getFullYear().toString();
 			if (!htmlDate.endsWith(currentYear)) htmlDate += ` ${currentYear}`;
 			const date = new Date(htmlDate);
