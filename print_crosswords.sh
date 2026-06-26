@@ -23,7 +23,7 @@ fi
 if [ "$#" -eq 0 ]; then
 
 	todaydate=$(date +%d%m%y)
-	puzzle_file=$PUZZLE_DIR/$todaydate.pdf
+	puzzle_file="$PUZZLE_DIR/$todaydate.pdf"
 
 	if [ ! -f "$puzzle_file" ]; then
 		echo "Fetching today's puzzle..."
@@ -35,8 +35,11 @@ else
 fi
 
 if [ ! -f "$puzzle_file" ]; then
-	echo "Error: File '$puzzle_file' does not exist."
-	exit 1
+	puzzle_file="$PUZZLE_DIR/$1.pdf"
+	if [ ! -f "$puzzle_file" ]; then
+		echo "Error: File '$puzzle_file' does not exist."
+		exit 1
+	fi
 fi
 
 # get day of week
