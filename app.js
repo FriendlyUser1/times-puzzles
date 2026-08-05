@@ -65,8 +65,7 @@ async function downloadPuzzle(url, name) {
 }
 
 // Main logic
-// const $ = cheerio.load((await fetchPuzzles(PUZZLE_URL)).data);
-const $ = cheerio.load(readFileSync("./result.html", "utf-8"));
+const $ = cheerio.load((await fetchPuzzles(PUZZLE_URL)).data);
 
 const elements = [];
 
